@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Museum of Isolation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <canvas class="particle-canvas" id="particleCanvas"></canvas>
+  <audio id="roomMusic" loop></audio>
+
+  <main>
+    <section class="entrance" id="entrance">
+      <div class="entrance-bg"></div>
+      <div class="entrance-content">
+        <p class="eyebrow">A Creative Final Project for American Literature</p>
+        <h1>Museum of Isolation</h1>
+        <p class="subtitle">A gallery of artwork and poems on loneliness, judgment, refusal, and survival.</p>
+
+        <div class="entrance-statement">
+          <div class="small-label">Curatorial Statement</div>
+          <p>Isolation is often imagined as emptiness: a room abandoned, a body left behind, a voice unheard. Yet in nineteenth-century American literature, isolation rarely arrives as silence alone. It emerges through suspicion, grief, labor, social judgment, racial violence, desire, survival, and the indifferent vastness of nature.<br><br>Museum of Isolation gathers eight literary afterimages—poems and visual works responding to canonical texts of nineteenth-century American literature—not as illustrations, but as emotional residues. Each room invites visitors to inhabit a different architecture of loneliness through my own poems written after reading different piece of literature, and artwork I generated through the help of AI to complete the exhibition.<br><br>The exhibition asks a quiet question: what forms of solitude are imposed upon us, and what forms do we unknowingly create?</p>
+        </div>
+
+        <button class="enter-btn" id="enterBtn">Enter the Museum</button>
+        <p class="hint">點擊進入後，展間切換時會自動嘗試播放該展間音樂。</p>
+      </div>
+    
+<div class="cover-credit">
+  NTUIM b11705003 Hsin-Yi Tsai<br>
+  19-AmL Final Project<br>
+  Spring 2026
+</div>
+
+</section>
+
+    <section class="museum hidden" id="museum">
+      <section class="room-stage" id="roomStage">
+        <div class="room-caption">
+          <p class="eyebrow" id="author"></p>
+          <h2 id="title"></h2>
+          <h3 id="roomName"></h3>
+          <p id="description"></p>
+          <p class="concept" id="concept"></p>
+        </div>
+
+        <div class="art-frame">
+          <div class="small-label">Artwork</div>
+          <div class="art-placeholder" id="artPlaceholder"></div>
+        </div>
+
+        <button class="poem-frame" id="poemButton" type="button">
+          <div class="small-label">Poem / Creative Text</div>
+          <div class="poem-preview" id="poemPreview"></div>
+          <div class="click-hint">Click to read</div>
+        </button>
+
+        <div class="curatorial-note">
+          <div class="small-label">Curatorial Note</div>
+          <p id="note"></p>
+        </div>
+
+        <div class="music-note">
+          <div class="small-label">Room Music</div>
+          <p id="musicText"></p>
+        </div>
+      </section>
+
+      <section class="exhibition-map">
+        <div class="small-label">Next Room / Exhibition Map</div>
+        <div class="map-grid" id="mapGrid"></div>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="poemModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <article class="modal-card">
+      <button class="close-btn" id="closeModal" type="button">×</button>
+      <p class="eyebrow" id="modalAuthor"></p>
+      <h2 id="modalTitle"></h2>
+      <button class="lang-toggle" id="langToggle" type="button">中文翻譯</button>
+      <div class="modal-poem" id="modalPoem"></div>
+    </article>
+  </div>
+
+
+  <div class="image-modal hidden" id="imageModal" aria-hidden="true">
+    <div class="image-modal-backdrop" id="imageModalBackdrop"></div>
+    <figure class="image-modal-frame">
+      <button class="image-close-btn" id="closeImageModal" type="button">×</button>
+      <img id="modalImage" src="" alt="Expanded artwork">
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
